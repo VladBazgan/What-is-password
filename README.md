@@ -1,2 +1,2 @@
-# What-is-password
+# What is password
 Password generator
