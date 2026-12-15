@@ -1,4 +1,3 @@
-
 # What Is Password
 
 **Generate. Copy. Stay secure.**
@@ -13,17 +12,19 @@
 
 ---
 
-![Version](https://img.shields.io/badge/version-1.1.0-blue)
+![Version](https://img.shields.io/badge/version-1.2.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Online-success)
 ![Privacy](https://img.shields.io/badge/privacy-first-purple)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Price](https://img.shields.io/badge/price-free-brightgreen)
 ![Open Source](https://img.shields.io/badge/open-source-orange)
+![Security](https://img.shields.io/badge/security-Web%20Crypto-blue)
+![Dictionary](https://img.shields.io/badge/dictionary-370105%20words-blue)
 
 ## 📖 About
 
-What Is Password is a free, open-source password generation and security analysis application that runs entirely in your browser.
+What Is Password is a free, open-source password generation, developer tools and security analysis application that runs directly in your browser.
 
 Built with HTML, CSS and Vanilla JavaScript in a single HTML file, with no external application dependencies.
 
@@ -33,6 +34,26 @@ No accounts. No advertisements. No subscriptions.
 
 ## ✨ Features
 
+### 🎯 Smart Generation Modes
+
+Available for passwords, PINs and passphrases.
+
+#### Recommended Mode
+
+- Purpose-based generation presets.
+- Recommended password lengths.
+- Recommended PIN configurations.
+- Recommended passphrase configurations.
+- Automatic configuration based on the intended use.
+- Easy access to manual customization.
+
+#### Manual Mode
+
+- Full control over generation settings.
+- Custom lengths and configurations.
+- Advanced customization options.
+- No mandatory presets.
+
 ### 🔑 Password Generator
 
 - Generate passwords from 8 to 256 characters.
@@ -40,7 +61,11 @@ No accounts. No advertisements. No subscriptions.
 - Uppercase and lowercase letters.
 - Numbers and special symbols.
 - Custom character support.
+- Custom character exclusion.
 - Ambiguous character exclusion.
+- Pronounceable password generation.
+- Purpose-based password presets.
+- Recommended and Manual modes.
 - Password strength indicator.
 - Password entropy estimation.
 - Cryptographically secure random generation.
@@ -48,6 +73,8 @@ No accounts. No advertisements. No subscriptions.
 ### 🔢 PIN Generator
 
 - Generate numeric PIN codes.
+- Recommended and Manual modes.
+- Purpose-based PIN presets.
 - Custom PIN length.
 - Quick length presets.
 - Cryptographically secure random generation.
@@ -56,12 +83,51 @@ No accounts. No advertisements. No subscriptions.
 ### 📝 Passphrase Generator
 
 - Integrated English dictionary containing 370,105 words.
+- Recommended and Manual modes.
+- Purpose-based passphrase presets.
 - Custom word count.
 - Quick word count presets.
 - No duplicate words within a generated passphrase.
 - Entropy estimation.
 - Fully offline dictionary access.
 - No external dictionary downloads required.
+
+### 👤 Username Generator
+
+- Generate random usernames.
+- Useful for online accounts and applications.
+- Local generation.
+- Clipboard and export support.
+
+### 🔐 Recovery Key Generator
+
+- Generate random recovery keys.
+- Cryptographically secure random generation.
+- Local generation without external services.
+
+Generated recovery keys are random secrets and are not automatically registered with any third-party account or recovery service.
+
+### 🛠️ Developer Tools
+
+#### UUID Generator
+
+- Generate UUID version 4 identifiers.
+- Useful for software development and testing.
+- Local generation.
+
+#### HEX Generator
+
+- Generate random hexadecimal tokens.
+- Useful for development and testing.
+- Cryptographically secure random generation.
+
+#### Base64 Generator
+
+- Generate random Base64-encoded tokens.
+- Useful for software development and testing.
+- Local generation.
+
+Base64 is an encoding format, not an encryption algorithm.
 
 ### 🛡️ Password Checker
 
@@ -73,13 +139,36 @@ No accounts. No advertisements. No subscriptions.
 - Dictionary-based analysis.
 - Predictable sequence detection.
 - Repeated character detection.
+- Estimated password cracking time.
 - Security recommendations.
 - Show, hide and clear password controls.
-- Completely local password analysis.
+- Local password strength analysis.
+
+### 🌐 Compromised Password Checker
+
+Optional online password breach checking powered by Have I Been Pwned.
+
+- Check whether a password appears in known breach datasets.
+- Uses the Pwned Passwords API.
+- Uses the k-anonymity model.
+- Calculates the SHA-1 hash locally.
+- Sends only the first five hexadecimal characters of the hash.
+- Compares matching hash suffixes locally.
+- Does not transmit the original password.
+- Does not transmit the complete password hash.
+- No API key required.
+- No account required.
+
+An internet connection is required only for this optional online check.
+
+A password not found in the breach database is not necessarily secure or uncompromised.
 
 ### 🎨 User Interface
 
 - Modern and responsive design.
+- Compact layout with reduced scrolling.
+- Improved navigation.
+- Dedicated Password, PIN, Passphrase, Tools and Check sections.
 - Light theme.
 - Dark theme.
 - System theme.
@@ -104,19 +193,21 @@ No accounts. No advertisements. No subscriptions.
 - No advertisements.
 - No subscriptions.
 - No registration required.
-- Online and offline functionality.
+- Online and offline generation.
 - No installation required.
 - No external application dependencies.
+- Optional online breach checking.
 
 ## 🚀 Getting Started
 
 ### Online
 
 1. Visit the [official website](https://vladbazgan.github.io/What-is-password/).
-2. Select Password, PIN, Passphrase or Check.
-3. Customize your settings.
-4. Generate or analyze your password.
-5. Copy or download your generated password.
+2. Select Password, PIN, Passphrase, Tools or Check.
+3. Choose Recommended or Manual mode where available.
+4. Customize your settings.
+5. Generate or analyze your password.
+6. Copy or download your generated result.
 
 ### Offline
 
@@ -124,9 +215,13 @@ No accounts. No advertisements. No subscriptions.
 2. Open the HTML file in your web browser.
 3. Start using the application.
 
-No installation, internet connection or additional files are required when using the downloaded application.
+No installation or additional files are required.
 
 The English dictionary is embedded directly into the HTML file.
+
+All generators and local security analysis features can be used without an internet connection.
+
+The optional compromised password checker requires internet access and may require a compatible browser context.
 
 ## 🔒 Security and Privacy
 
@@ -134,25 +229,51 @@ Passwords are generated locally using the Web Crypto API (`crypto.getRandomValue
 
 Privacy is a core principle of What Is Password.
 
-- No passwords transmitted to external servers.
+- No plaintext passwords transmitted to external servers.
 - No tracking scripts inside the application.
 - No password collection.
 - No persistent password storage.
-- No external APIs required.
+- No external APIs required for local generation.
 - No external application dependencies.
 - Local password strength analysis.
 - Cryptographically secure random generation.
 - No account or personal information required.
+- Optional online breach checking.
+
+### Optional Online Breach Checking
+
+What Is Password integrates the Pwned Passwords API provided by Have I Been Pwned.
+
+The verification process works as follows:
+
+1. The password is hashed locally using SHA-1.
+2. Only the first five hexadecimal characters of the hash are sent to the Pwned Passwords API.
+3. The API returns matching hash suffixes.
+4. The application compares the results locally.
+5. The result is displayed to the user.
+
+Neither the original password nor its complete hash is sent to the external service.
+
+The external service may receive standard connection information, including the user's IP address.
+
+SHA-1 is used for compatibility with the Pwned Passwords API, not as a recommended password storage algorithm.
+
+For maximum privacy, use the application offline and avoid the optional online check.
 
 ### Important Security Notes
 
 - Copied passwords may remain in your system clipboard history.
 - Exported TXT and CSV files contain passwords in plain text.
-- Password strength and entropy indicators provide estimates, not guarantees of security.
-- The password checker does not verify passwords against online data breach databases.
+- Password strength, entropy and cracking time indicators provide estimates, not guarantees of security.
+- Actual cracking time depends on hardware, attack methods, hashing algorithms and other factors.
+- Pronounceable passwords may have lower entropy than fully random passwords of the same length.
+- A password not found in a breach database is not guaranteed to be safe.
+- Random recovery keys are not automatically associated with external accounts.
 - GitHub Pages may collect standard hosting and access information.
+- Have I Been Pwned may receive standard connection information during optional online checks.
 - For maximum privacy, download and use the application offline.
 - Always use a unique password for each account.
+- Enable multi-factor authentication whenever possible.
 - Never share your passwords with other people.
 - Use a trusted password manager to store your passwords securely.
 
@@ -164,6 +285,8 @@ Privacy is a core principle of What Is Password.
 - Web Crypto API
 - Clipboard API
 - Local Storage API
+- Fetch API
+- Pwned Passwords API (optional)
 - GitHub Pages
 
 ## 📁 Project Structure
@@ -179,6 +302,8 @@ Privacy is a core principle of What Is Password.
 
 ## 📚 Third-Party Resources
 
+### English Dictionary
+
 This project uses an English word list from
 [dwyl/english-words](https://github.com/dwyl/english-words),
 released into the public domain under The Unlicense.
@@ -188,7 +313,19 @@ released into the public domain under The Unlicense.
 - Dictionary license: [The Unlicense](https://unlicense.org/)
 - Integration: Embedded directly into the HTML file.
 
-The What Is Password application is licensed under the MIT License.
+### Have I Been Pwned
+
+Optional compromised password checking is powered by the Pwned Passwords API.
+
+- Provider: [Have I Been Pwned](https://haveibeenpwned.com/)
+- API documentation: [Pwned Passwords API](https://haveibeenpwned.com/API/v3#PwnedPasswords)
+- Terms of use: [Terms of Use](https://haveibeenpwned.com/TermsOfUse)
+- Privacy model: k-anonymity.
+- Integration: Optional online service.
+
+What Is Password is an independent open-source project and is not affiliated with or endorsed by Have I Been Pwned.
+
+The What Is Password application is licensed under the MIT License. Third-party resources and services remain subject to their respective licenses and terms.
 
 ## 🌐 Official Website and Hosting
 
@@ -215,6 +352,28 @@ The project aims to receive weekly updates, including:
 Update frequency may vary depending on development progress.
 
 ## 📋 Version History
+
+### v1.2.0 - Smart Generation & Advanced Security Update
+
+- Added Recommended and Manual generation modes.
+- Added purpose-based password presets.
+- Added purpose-based PIN presets.
+- Added purpose-based passphrase presets.
+- Added username generator.
+- Added recovery key generator.
+- Added UUID v4 generator.
+- Added HEX token generator.
+- Added Base64 token generator.
+- Added pronounceable password generation.
+- Added custom character exclusion.
+- Added estimated password cracking time.
+- Added optional compromised password checking.
+- Integrated the Have I Been Pwned Pwned Passwords API.
+- Added a dedicated developer tools section.
+- Improved navigation.
+- Introduced a more compact user interface.
+- Reduced unnecessary scrolling.
+- Preserved offline generation and the integrated English dictionary.
 
 ### v1.1.0 - The Security & Features Update
 
@@ -259,7 +418,7 @@ You can contribute by:
 - Improving documentation.
 - Creating pull requests.
 
-Never include real passwords or sensitive information in issue reports.
+Never include real passwords, recovery keys, tokens or sensitive information in issue reports.
 
 [Report an issue](https://github.com/VladBazgan/What-is-password/issues)
 
@@ -285,6 +444,8 @@ This project is licensed under the [MIT License](LICENSE).
 
 The integrated English dictionary is distributed under The Unlicense.
 
+External services are subject to their respective terms of use.
+
 Copyright (c) 2026 Vlad Bazgan.
 
 ## 👨‍💻 Developer
@@ -293,7 +454,7 @@ Developed by [VladBazgan](https://github.com/VladBazgan).
 
 ## 📌 Current Version
 
-**1.1.0**
+**1.2.0**
 
 [View all releases](https://github.com/VladBazgan/What-is-password/releases)
 
